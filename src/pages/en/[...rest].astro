@@ -1,0 +1,8 @@
+---
+// Unknown paths under /en/ get the English 404 page with a 404 status.
+import NotFound from "../../components/NotFound.astro";
+
+Astro.response.status = 404;
+---
+
+<NotFound />

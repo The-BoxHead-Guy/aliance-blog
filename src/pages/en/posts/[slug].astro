@@ -1,0 +1,22 @@
+---
+import PostDetailView from "../../posts/[slug].astro";
+import { decodeSlug, getEmDashEntry, getTranslations } from "emdash";
+
+// Only serve posts that have their own published English translation at this
+// slug. getEmDashEntry can fall back to the default locale, which would put a
+// Spanish post on an English URL.
+const slug = decodeSlug(Astro.params.slug);
+let hasEnglish = false;
+if (slug) {
+	const { entry } = await getEmDashEntry("posts", slug, { locale: "en" });
+	if (entry) {
+		const { translations } = await getTranslations("posts", entry.data.id);
+		hasEnglish = translations.some(
+			(tr) => tr.locale === "en" && tr.status === "published" && tr.slug === slug,
+		);
+	}
+}
+if (!hasEnglish) return Astro.rewrite("/en/404");
+---
+
+<PostDetailView />

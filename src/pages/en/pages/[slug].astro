@@ -1,0 +1,19 @@
+---
+import PageView from "../../pages/[slug].astro";
+import { decodeSlug, getEmDashEntry, getTranslations } from "emdash";
+
+const slug = decodeSlug(Astro.params.slug);
+let hasEnglish = false;
+if (slug) {
+	const { entry } = await getEmDashEntry("pages", slug, { locale: "en" });
+	if (entry) {
+		const { translations } = await getTranslations("pages", entry.data.id);
+		hasEnglish = translations.some(
+			(tr) => tr.locale === "en" && tr.status === "published" && tr.slug === slug,
+		);
+	}
+}
+if (!hasEnglish) return Astro.rewrite("/en/404");
+---
+
+<PageView />

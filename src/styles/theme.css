@@ -1,0 +1,49 @@
+/*
+  theme.css — Aliance identity overrides.
+  Declarations here are unlayered and beat the @layer base defaults in
+  tokens.css. Colours use light-dark(<light>, <dark>) so both modes stay
+  intentional. Aliance has ONE accent (oxide orange); everything else is
+  warm paper and ink.
+*/
+
+:root {
+	/* Warm paper canvas + ink */
+	--color-bg: light-dark(#f4efe6, #0f0e0c);
+	--color-surface: light-dark(#fbf8f2, #181612);
+	--color-fill: light-dark(#ece5d8, #23201a);
+	--color-fill-strong: light-dark(#e2d8c6, #2e2922);
+	--color-text: light-dark(#1c1a17, #f2ede2);
+	--color-text-secondary: light-dark(#57514a, #b8b0a3);
+	--color-muted: light-dark(#766e63, #8f887c);
+	--color-border: light-dark(#e0d6c5, #2b2721);
+	--color-border-subtle: light-dark(#ebe3d5, #201d18);
+	--color-border-strong: light-dark(#c9bca6, #3f382f);
+
+	/* Single accent: oxide orange */
+	--color-brand: light-dark(#c2411c, #ff7a4d);
+	--color-brand-hover: light-dark(#9c3214, #ff9a74);
+	--color-on-brand: light-dark(#fffaf4, #1c0e07);
+	--color-brand-ring: color-mix(in srgb, var(--color-brand) 16%, transparent);
+
+	/* EmDash search surfaces follow the paper palette */
+	--emdash-search-highlight: var(--color-brand);
+
+	/* Editorial pairing: Newsreader for headings, Inter for text, mono labels */
+	--font-heading: "Newsreader", Georgia, serif;
+	--font-weight-heading: 500;
+	--font-weight-display: 600;
+	--font-size-base: 1.0625rem;
+	--tracking-tight: -0.02em;
+	--tracking-snug: -0.012em;
+	--leading-snug: 1.22;
+
+	/* Softer, squarer geometry */
+	--radius-sm: 4px;
+	--radius: 6px;
+	--radius-lg: 9px;
+	--radius-xl: 14px;
+	--card-padding: 7px;
+
+	/* Aliance wordmark and titles lean on the serif face */
+	--font-size-display: clamp(2.5rem, 1.7rem + 3vw, 4rem);
+}

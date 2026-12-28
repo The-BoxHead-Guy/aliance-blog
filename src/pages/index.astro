@@ -1,0 +1,292 @@
+---
+import {
+	getEmDashCollection,
+	getEmDashEntry,
+	getTermsForEntries,
+	getTranslations,
+	getSiteSettings,
+} from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import PostCard from "../components/PostCard.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { getLocale, localizePath, useTranslations, type Locale } from "../i18n/ui";
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+
+// Limit to what we render (1 featured + 6 grid). The DB does the slicing
+// instead of fetching every post and discarding the tail in JS.
+const POSTS_PER_PAGE = 7;
+
+const [
+	{ entries: posts, cacheHint },
+	settings,
+	homeResult,
+] = await Promise.all([
+	getEmDashCollection("posts", {
+		locale,
+		orderBy: { published_at: "desc" },
+		limit: POSTS_PER_PAGE + 1, // +1 to detect "view all" need
+	}),
+	getSiteSettings(),
+	getEmDashEntry("pages", "home", { locale }),
+]);
+const home = homeResult.entry;
+if (homeResult.error) throw homeResult.error;
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings, locale);
+
+if (Astro.cache?.enabled) {
+	Astro.cache.set(cacheHint);
+	Astro.cache.set(homeResult.cacheHint);
+}
+
+// Language switcher: link to the published translation of the Home entry.
+let alternates: Array<{ locale: Locale; href: string }> | undefined;
+if (home) {
+	const { translations } = await getTranslations("pages", home.data.id);
+	alternates = translations
+		.filter((tr) => tr.status === "published" && (tr.locale === "es" || tr.locale === "en"))
+		.map((tr) => ({
+			locale: tr.locale as Locale,
+			href: localizePath(tr.locale as Locale, "/"),
+		}));
+}
+
+// Editable homepage copy (Pages → Home) with Site Settings as fallback.
+const homeTitle = home?.data.title || siteTitle;
+const homeEyebrow = home?.data.eyebrow || (locale === "es" ? "Blog" : "Blog");
+const homeIntro = home?.data.intro || siteTagline;
+const ctaLabel = home?.data.cta_label;
+const ctaUrl = home?.data.cta_url;
+
+function resolveHref(url: string | undefined): string | undefined {
+	if (!url) return undefined;
+	if (/^(https?:)?\/\//.test(url) || url.startsWith("mailto:") || url.startsWith("#")) return url;
+	return localizePath(locale, url);
+}
+const ctaHref = resolveHref(ctaUrl);
+
+// Trim the lookahead post used to detect overflow
+const visiblePosts = posts.slice(0, POSTS_PER_PAGE);
+const hasMorePosts = posts.length > POSTS_PER_PAGE;
+
+// Find the first post with a featured image for the hero
+const featuredPost = visiblePosts.find((p) => p.data.featured_image);
+const featuredIndex = featuredPost ? visiblePosts.indexOf(featuredPost) : -1;
+
+// Get remaining posts (exclude featured if found, limit to 6 for grid)
+const gridPosts = visiblePosts
+	.filter((_, i) => i !== featuredIndex)
+	.slice(0, 6);
+
+// Single batched query for tags across the featured post + grid posts.
+const tagEntryIds = [
+	...(featuredPost ? [featuredPost.data.id] : []),
+	...gridPosts.map((p) => p.data.id),
+];
+const tagsByEntry = await getTermsForEntries("posts", tagEntryIds, "tag", { locale });
+
+const featuredTags = featuredPost
+	? (tagsByEntry.get(featuredPost.data.id) ?? []).map((tag) => ({
+			slug: tag.slug,
+			label: tag.label,
+		}))
+	: [];
+
+const gridPostsWithTags = gridPosts.map((post) => ({
+	post,
+	tags: (tagsByEntry.get(post.data.id) ?? []).map((tag) => ({
+		slug: tag.slug,
+		label: tag.label,
+	})),
+}));
+---
+
+<Base
+	title={homeTitle === siteTitle ? siteTitle : `${homeTitle} — ${siteTitle}`}
+	pageTitle={homeTitle}
+	description={homeIntro}
+	alternates={alternates}
+>
+	<header class="band intro">
+		<div class="frame home-intro">
+			<div class="home-intro__text">
+				<p class="eyebrow">{homeEyebrow}</p>
+				<h1 class="intro__title" {...(home?.edit.title ?? {})}>{homeTitle}</h1>
+				{homeIntro && <p class="intro__subtitle" {...(home?.edit.intro ?? {})}>{homeIntro}</p>}
+				{
+					(ctaLabel && ctaHref) && (
+						<a href={ctaHref} class="btn home-intro__cta">
+							{ctaLabel}
+						</a>
+					)
+				}
+			</div>
+			<a
+				href={localizePath(locale, "/rss.xml")}
+				type="application/rss+xml"
+				class="btn btn--ghost btn--sm home-intro__rss"
+			>
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.75"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M4 11a9 9 0 0 1 9 9"></path>
+					<path d="M4 4a16 16 0 0 1 16 16"></path>
+					<circle cx="5" cy="19" r="1"></circle>
+				</svg>
+				{t.rssFeed}
+			</a>
+		</div>
+	</header>
+
+	{
+		home?.data.hero_image && (
+			<div class="band home-hero">
+				<div class="frame">
+					<div class="home-hero__media" {...home.edit.hero_image}>
+						<Image
+							image={home.data.hero_image}
+							sizes="(min-width: 1264px) 1136px, 92vw"
+							priority
+						/>
+					</div>
+				</div>
+			</div>
+		)
+	}
+
+	{
+		posts.length === 0 ? (
+			<section class="band section">
+				<div class="frame">
+					<div class="empty-state">
+						<h2 class="empty-state__title">{t.homeNoPostsTitle}</h2>
+						<p class="empty-state__text">{t.homeNoPostsText}</p>
+						<div class="empty-state__actions">
+							<a href="/_emdash/admin/content/posts/new" class="btn">
+								{t.homeCreatePost}
+							</a>
+						</div>
+					</div>
+				</div>
+			</section>
+		) : (
+			<>
+				{featuredPost && (
+					<section class="band section">
+						<div class="frame">
+							<PostCard
+								post={featuredPost}
+								tags={featuredTags}
+								variant="feature"
+								headingLevel={2}
+								priority
+							/>
+						</div>
+					</section>
+				)}
+
+				{gridPostsWithTags.length > 0 && (
+					<section class="band section" aria-labelledby="latest-posts">
+						<div class="frame">
+							<div class="section-head">
+								<h2 id="latest-posts" class="section-head__title">
+									{t.latestPosts}
+								</h2>
+								{hasMorePosts && (
+									<a href={localizePath(locale, "/posts")} class="arrow-link">
+										{t.viewAll}<span class="sr-only"> {t.viewAllPosts}</span>
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.75"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true"
+										>
+											<path d="M5 12h14" />
+											<path d="m12 5 7 7-7 7" />
+										</svg>
+									</a>
+								)}
+							</div>
+							<div class="post-grid">
+								{gridPostsWithTags.map(({ post, tags }) => (
+									<PostCard
+										post={post}
+										tags={tags}
+										variant="card"
+										headingLevel={3}
+									/>
+								))}
+							</div>
+						</div>
+					</section>
+				)}
+			</>
+		)
+	}
+</Base>
+
+<style>
+	.home-intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: var(--spacing-6) var(--spacing-8);
+	}
+
+	.home-intro__text {
+		max-width: 46rem;
+	}
+
+	/* The hero statement is the editorial hook: serif, calmer than the wordmark. */
+	.home-intro__text :global(.intro__subtitle) {
+		margin-top: var(--spacing-3);
+		max-width: 28ch;
+		font-family: var(--font-heading);
+		font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);
+		font-weight: 400;
+		line-height: 1.16;
+		letter-spacing: var(--tracking-snug);
+		color: var(--color-text-secondary);
+	}
+
+	.home-intro__cta {
+		margin-top: var(--spacing-6);
+	}
+
+	/* Lifts the pill from the line box's bottom onto the last line's baseline */
+	.home-intro__rss {
+		margin-block-end: var(--spacing-2);
+	}
+
+	.home-hero {
+		padding-block: var(--spacing-10);
+	}
+
+	.home-hero__media {
+		overflow: hidden;
+		border-radius: var(--radius-xl);
+		box-shadow: var(--shadow-card);
+	}
+
+	@media (max-width: 720px) {
+		.home-intro {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.home-intro__rss {
+			justify-self: start;
+			margin-block-end: 0;
+		}
+	}
+</style>

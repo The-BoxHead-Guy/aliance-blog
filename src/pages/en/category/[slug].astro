@@ -1,0 +1,12 @@
+---
+import CategoryView from "../../category/[slug].astro";
+import { getTaxonomyTerms } from "emdash";
+
+const slug = Astro.params.slug;
+const terms = await getTaxonomyTerms("category", { includeCounts: false, locale: "en" });
+if (!slug || !terms.some((term) => term.slug === slug)) {
+	return Astro.rewrite("/en/404");
+}
+---
+
+<CategoryView />

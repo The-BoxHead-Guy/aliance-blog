@@ -1,0 +1,1297 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"defaultLocale": "es",
+	"meta": {
+		"name": "Aliance Blog",
+		"description": "Team blog of Aliance, the team behind Sonderbox. Spanish-first with English translations.",
+		"author": "Aliance"
+	},
+	"settings": {
+		"title": "Aliance",
+		"tagline": "Notas del equipo detrás de Sonderbox.",
+		"postsPerPage": 12,
+		"timezone": "America/Caracas"
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "Posts",
+			"labelSingular": "Post",
+			"description": "Blog articles, written in Spanish and optionally translated to English",
+			"urlPattern": "/posts/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"commentsEnabled": true,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured Image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"description": "Static pages. The page with slug “home” provides the editable homepage hero.",
+			"urlPattern": "/pages/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "eyebrow",
+					"label": "Eyebrow",
+					"type": "string"
+				},
+				{
+					"slug": "intro",
+					"label": "Intro",
+					"type": "text"
+				},
+				{
+					"slug": "hero_image",
+					"label": "Hero Image",
+					"type": "image"
+				},
+				{
+					"slug": "cta_label",
+					"label": "Button Label",
+					"type": "string"
+				},
+				{
+					"slug": "cta_url",
+					"label": "Button URL",
+					"type": "string"
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"id": "tax-category-es",
+			"name": "category",
+			"label": "Categorías",
+			"labelSingular": "Categoría",
+			"hierarchical": true,
+			"collections": [
+				"posts"
+			],
+			"locale": "es",
+			"terms": [
+				{
+					"id": "cat-ingenieria-es",
+					"slug": "ingenieria",
+					"label": "Ingeniería",
+					"description": "Cómo diseñamos, construimos y operamos sistemas."
+				},
+				{
+					"id": "cat-producto-es",
+					"slug": "producto",
+					"label": "Producto",
+					"description": "Decisiones de producto y experiencia."
+				},
+				{
+					"id": "cat-equipo-es",
+					"slug": "equipo",
+					"label": "Equipo",
+					"description": "Notas sobre cómo trabajamos."
+				}
+			]
+		},
+		{
+			"id": "tax-category-en",
+			"name": "category",
+			"label": "Categories",
+			"labelSingular": "Category",
+			"locale": "en",
+			"translationOf": "tax-category-es",
+			"terms": [
+				{
+					"slug": "ingenieria",
+					"label": "Engineering",
+					"translationOf": "cat-ingenieria-es",
+					"description": "How we design, build and operate systems."
+				},
+				{
+					"slug": "producto",
+					"label": "Product",
+					"translationOf": "cat-producto-es",
+					"description": "Product and experience decisions."
+				},
+				{
+					"slug": "equipo",
+					"label": "Team",
+					"translationOf": "cat-equipo-es",
+					"description": "Notes on how we work."
+				}
+			]
+		},
+		{
+			"id": "tax-tag-es",
+			"name": "tag",
+			"label": "Etiquetas",
+			"labelSingular": "Etiqueta",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"locale": "es",
+			"terms": [
+				{
+					"id": "tag-agentes-ia-es",
+					"slug": "agentes-ia",
+					"label": "Agentes de IA"
+				},
+				{
+					"id": "tag-arquitectura-es",
+					"slug": "arquitectura",
+					"label": "Arquitectura"
+				},
+				{
+					"id": "tag-notas-es",
+					"slug": "notas",
+					"label": "Notas"
+				},
+				{
+					"id": "tag-open-source-es",
+					"slug": "open-source",
+					"label": "Código abierto"
+				},
+				{
+					"id": "tag-sonder-skills-es",
+					"slug": "sonder-skills",
+					"label": "Sonder Skills"
+				}
+			]
+		},
+		{
+			"id": "tax-tag-en",
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"locale": "en",
+			"translationOf": "tax-tag-es",
+			"terms": [
+				{
+					"slug": "agentes-ia",
+					"label": "AI Agents",
+					"translationOf": "tag-agentes-ia-es"
+				},
+				{
+					"slug": "arquitectura",
+					"label": "Architecture",
+					"translationOf": "tag-arquitectura-es"
+				},
+				{
+					"slug": "notas",
+					"label": "Notes",
+					"translationOf": "tag-notas-es"
+				},
+				{
+					"slug": "open-source",
+					"label": "Open Source",
+					"translationOf": "tag-open-source-es"
+				},
+				{
+					"slug": "sonder-skills",
+					"label": "Sonder Skills",
+					"translationOf": "tag-sonder-skills-es"
+				}
+			]
+		}
+	],
+	"bylines": [
+		{
+			"id": "byline-jhon",
+			"slug": "jhon-alessandro",
+			"displayName": "Jhon Alessandro",
+			"bio": "Arquitecto de sistemas e ingeniero. Construye backends resilientes, SaaS multi-tenant e infraestructura de respuesta a emergencias en SCAEM y Dataemergencia.",
+			"websiteUrl": "https://masteraless.com/"
+		},
+		{
+			"id": "byline-carlos",
+			"slug": "carlos-uzcategui",
+			"displayName": "Carlos Uzcátegui",
+			"bio": "Arquitecto de software y especialista en agentes de IA. Construye automatización, integraciones y sistemas que siguen funcionando en producción.",
+			"websiteUrl": "https://carlosuzt.com/"
+		}
+	],
+	"menus": [
+		{
+			"id": "menu-primary-es",
+			"name": "primary",
+			"label": "Navegación principal",
+			"locale": "es",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Inicio",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Artículos",
+					"url": "/posts"
+				},
+				{
+					"type": "custom",
+					"label": "Nosotros",
+					"url": "/pages/nosotros"
+				}
+			]
+		},
+		{
+			"id": "menu-primary-en",
+			"name": "primary",
+			"label": "Primary Navigation",
+			"locale": "en",
+			"translationOf": "menu-primary-es",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Home",
+					"url": "/en/"
+				},
+				{
+					"type": "custom",
+					"label": "Posts",
+					"url": "/en/posts"
+				},
+				{
+					"type": "custom",
+					"label": "About",
+					"url": "/en/pages/about"
+				}
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "Barra lateral",
+			"description": "Área de widgets que se muestra en cada artículo",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "Buscar"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "Categorías"
+				},
+				{
+					"type": "component",
+					"componentId": "core:tags",
+					"title": "Etiquetas"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "Artículos recientes",
+					"props": {
+						"count": 5,
+						"showDate": true
+					}
+				},
+				{
+					"type": "component",
+					"componentId": "core:archives",
+					"title": "Archivo",
+					"props": {
+						"type": "monthly",
+						"limit": 6
+					}
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Pie de página",
+			"description": "Área de widgets que se muestra en el pie del sitio",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "Sobre Aliance",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aliance es el equipo detrás de Sonderbox. Escribimos sobre ingeniería, producto y las decisiones que sostienen sistemas en producción.",
+									"marks": [],
+									"_key": "k1"
+								}
+							],
+							"markDefs": [],
+							"_key": "k2"
+						}
+					]
+				}
+			]
+		}
+	],
+	"sections": [
+		{
+			"slug": "newsletter-signup",
+			"title": "Suscripción al boletín",
+			"description": "Bloque de llamada a la acción para suscripciones al boletín",
+			"keywords": [
+				"boletín",
+				"suscripción",
+				"correo",
+				"cta"
+			],
+			"source": "theme",
+			"content": [
+				{
+					"_type": "block",
+					"style": "h2",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Mantente al día",
+							"marks": [],
+							"_key": "k3"
+						}
+					],
+					"markDefs": [],
+					"_key": "k4"
+				},
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Recibe un aviso cuando publiquemos un artículo nuevo. Sin spam; puedes darte de baja cuando quieras.",
+							"marks": [],
+							"_key": "k5"
+						}
+					],
+					"markDefs": [],
+					"_key": "k6"
+				}
+			]
+		},
+		{
+			"slug": "about-author",
+			"title": "Sobre el autor",
+			"description": "Biografía breve para usar en artículos o páginas",
+			"keywords": [
+				"autor",
+				"biografía",
+				"nosotros"
+			],
+			"source": "theme",
+			"content": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Parte del equipo de Aliance, la gente detrás de Sonderbox. Escribe sobre lo que construye y lo que aprende al operarlo.",
+							"marks": [],
+							"_key": "k7"
+						}
+					],
+					"markDefs": [],
+					"_key": "k8"
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "page-home-es",
+				"slug": "home",
+				"locale": "es",
+				"status": "published",
+				"data": {
+					"title": "Aliance",
+					"eyebrow": "El blog del equipo",
+					"intro": "Notas de ingeniería, producto y oficio desde el equipo detrás de Sonderbox.",
+					"cta_label": "Leer los artículos",
+					"cta_url": "/posts",
+					"content": []
+				}
+			},
+			{
+				"id": "page-home-en",
+				"slug": "home",
+				"locale": "en",
+				"translationOf": "page-home-es",
+				"status": "published",
+				"data": {
+					"title": "Aliance",
+					"eyebrow": "The team blog",
+					"intro": "Notes on engineering, product and craft from the team behind Sonderbox.",
+					"cta_label": "Read the posts",
+					"cta_url": "/en/posts",
+					"content": []
+				}
+			},
+			{
+				"id": "page-about-es",
+				"slug": "nosotros",
+				"locale": "es",
+				"status": "published",
+				"data": {
+					"title": "Nosotros",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aliance es el equipo detrás de Sonderbox. Trabajamos en arquitectura de software, agentes de IA, automatización y producto.",
+									"marks": [],
+									"_key": "k9"
+								}
+							],
+							"markDefs": [],
+							"_key": "k10"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Somos un equipo pequeño y escribimos el código que luego operamos. Esa cercanía con producción es la que da forma a lo que publicamos aquí.",
+									"marks": [],
+									"_key": "k11"
+								}
+							],
+							"markDefs": [],
+							"_key": "k12"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Quiénes escriben",
+									"marks": [],
+									"_key": "k13"
+								}
+							],
+							"markDefs": [],
+							"_key": "k14"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Jhon Alessandro — arquitecto de sistemas e ingeniero. Construye backends resilientes, SaaS multi-tenant e infraestructura de respuesta a emergencias en SCAEM y Dataemergencia. Su trabajo está en ",
+									"marks": [],
+									"_key": "k15"
+								},
+								{
+									"_type": "span",
+									"text": "masteraless.com",
+									"marks": [
+										"link16"
+									],
+									"_key": "k17"
+								},
+								{
+									"_type": "span",
+									"text": ".",
+									"marks": [],
+									"_key": "k18"
+								}
+							],
+							"markDefs": [
+								{
+									"_type": "link",
+									"href": "https://masteraless.com/",
+									"_key": "link16"
+								}
+							],
+							"_key": "k19"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Carlos Uzcátegui — arquitecto de software y especialista en agentes de IA. Trabaja en Sonderbox construyendo automatización, integraciones y flujos con agentes. Su portafolio está en ",
+									"marks": [],
+									"_key": "k20"
+								},
+								{
+									"_type": "span",
+									"text": "carlosuzt.com",
+									"marks": [
+										"link21"
+									],
+									"_key": "k22"
+								},
+								{
+									"_type": "span",
+									"text": ".",
+									"marks": [],
+									"_key": "k23"
+								}
+							],
+							"markDefs": [
+								{
+									"_type": "link",
+									"href": "https://carlosuzt.com/",
+									"_key": "link21"
+								}
+							],
+							"_key": "k24"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "El código público del equipo vive en ",
+									"marks": [],
+									"_key": "k25"
+								},
+								{
+									"_type": "span",
+									"text": "github.com/aliance-team",
+									"marks": [
+										"link26"
+									],
+									"_key": "k27"
+								},
+								{
+									"_type": "span",
+									"text": ".",
+									"marks": [],
+									"_key": "k28"
+								}
+							],
+							"markDefs": [
+								{
+									"_type": "link",
+									"href": "https://github.com/aliance-team",
+									"_key": "link26"
+								}
+							],
+							"_key": "k29"
+						}
+					]
+				}
+			},
+			{
+				"id": "page-about-en",
+				"slug": "about",
+				"locale": "en",
+				"translationOf": "page-about-es",
+				"status": "published",
+				"data": {
+					"title": "About",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aliance is the team behind Sonderbox. We work on software architecture, AI agents, automation and product.",
+									"marks": [],
+									"_key": "k30"
+								}
+							],
+							"markDefs": [],
+							"_key": "k31"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We are a small team and we write the code we later operate. That closeness to production shapes everything we publish here.",
+									"marks": [],
+									"_key": "k32"
+								}
+							],
+							"markDefs": [],
+							"_key": "k33"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Who writes here",
+									"marks": [],
+									"_key": "k34"
+								}
+							],
+							"markDefs": [],
+							"_key": "k35"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Jhon Alessandro — systems architect and engineer. He builds resilient backends, multi-tenant SaaS and emergency-response infrastructure at SCAEM and Dataemergencia. His work is at ",
+									"marks": [],
+									"_key": "k36"
+								},
+								{
+									"_type": "span",
+									"text": "masteraless.com",
+									"marks": [
+										"link37"
+									],
+									"_key": "k38"
+								},
+								{
+									"_type": "span",
+									"text": ".",
+									"marks": [],
+									"_key": "k39"
+								}
+							],
+							"markDefs": [
+								{
+									"_type": "link",
+									"href": "https://masteraless.com/",
+									"_key": "link37"
+								}
+							],
+							"_key": "k40"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Carlos Uzcátegui — software architect and AI agent specialist. At Sonderbox he builds automation, integrations and agent workflows. His portfolio is at ",
+									"marks": [],
+									"_key": "k41"
+								},
+								{
+									"_type": "span",
+									"text": "carlosuzt.com",
+									"marks": [
+										"link42"
+									],
+									"_key": "k43"
+								},
+								{
+									"_type": "span",
+									"text": ".",
+									"marks": [],
+									"_key": "k44"
+								}
+							],
+							"markDefs": [
+								{
+									"_type": "link",
+									"href": "https://carlosuzt.com/",
+									"_key": "link42"
+								}
+							],
+							"_key": "k45"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The team's public code lives at ",
+									"marks": [],
+									"_key": "k46"
+								},
+								{
+									"_type": "span",
+									"text": "github.com/aliance-team",
+									"marks": [
+										"link47"
+									],
+									"_key": "k48"
+								},
+								{
+									"_type": "span",
+									"text": ".",
+									"marks": [],
+									"_key": "k49"
+								}
+							],
+							"markDefs": [
+								{
+									"_type": "link",
+									"href": "https://github.com/aliance-team",
+									"_key": "link47"
+								}
+							],
+							"_key": "k50"
+						}
+					]
+				}
+			}
+		],
+		"posts": [
+			{
+				"id": "post-bienvenida-es",
+				"slug": "por-que-escribimos-en-aliance",
+				"locale": "es",
+				"status": "published",
+				"data": {
+					"title": "Por qué escribimos en Aliance",
+					"excerpt": "Aliance es el equipo detrás de Sonderbox. Este blog es donde mostramos cómo pensamos lo que construimos.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aliance es el equipo que trabaja detrás de Sonderbox. Durante años el trabajo ha vivido en repositorios privados, conversaciones y despliegues que casi nadie ve. Este blog existe para abrir una parte de eso.",
+									"marks": [],
+									"_key": "k51"
+								}
+							],
+							"markDefs": [],
+							"_key": "k52"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "No vamos a publicar notas de prensa. Vamos a escribir sobre decisiones: por qué un sistema se diseñó de una manera, qué se rompió en el camino y qué aprendimos cuando algo tuvo que aguantar producción de verdad.",
+									"marks": [],
+									"_key": "k53"
+								}
+							],
+							"markDefs": [],
+							"_key": "k54"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Qué vas a encontrar aquí",
+									"marks": [],
+									"_key": "k55"
+								}
+							],
+							"markDefs": [],
+							"_key": "k56"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Artículos sobre arquitectura de software, agentes de IA, automatización y producto. Algunos serán técnicos hasta el detalle; otros serán notas cortas sobre una idea que nos sirvió.",
+									"marks": [],
+									"_key": "k57"
+								}
+							],
+							"markDefs": [],
+							"_key": "k58"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Escribimos en español porque es nuestra lengua de trabajo. Algunos artículos tendrán versión en inglés cuando el tema lo amerite.",
+									"marks": [],
+									"_key": "k59"
+								}
+							],
+							"markDefs": [],
+							"_key": "k60"
+						},
+						{
+							"_type": "block",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Si no puedes explicar cómo falla un sistema, todavía no lo entiendes.",
+									"marks": [],
+									"_key": "k61"
+								}
+							],
+							"markDefs": [],
+							"_key": "k62"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Si quieres conocernos, empieza por la página del equipo. Si quieres construir con nosotros, escríbenos.",
+									"marks": [],
+									"_key": "k63"
+								}
+							],
+							"markDefs": [],
+							"_key": "k64"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-jhon",
+						"roleLabel": "Ingeniería de sistemas"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"equipo"
+					],
+					"tag": [
+						"notas"
+					]
+				}
+			},
+			{
+				"id": "post-bienvenida-en",
+				"slug": "why-we-write-at-aliance",
+				"locale": "en",
+				"translationOf": "post-bienvenida-es",
+				"status": "published",
+				"data": {
+					"title": "Why we write at Aliance",
+					"excerpt": "Aliance is the team behind Sonderbox. This blog is where we show how we think about what we build.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Aliance is the team working behind Sonderbox. For years our work has lived in private repositories, conversations and deployments that almost nobody sees. This blog exists to open part of that up.",
+									"marks": [],
+									"_key": "k65"
+								}
+							],
+							"markDefs": [],
+							"_key": "k66"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We are not going to publish press releases. We will write about decisions: why a system was designed one way, what broke along the way and what we learned when something had to survive real production.",
+									"marks": [],
+									"_key": "k67"
+								}
+							],
+							"markDefs": [],
+							"_key": "k68"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will find here",
+									"marks": [],
+									"_key": "k69"
+								}
+							],
+							"markDefs": [],
+							"_key": "k70"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Posts about software architecture, AI agents, automation and product. Some will be technical down to the detail; others will be short notes about an idea that worked for us.",
+									"marks": [],
+									"_key": "k71"
+								}
+							],
+							"markDefs": [],
+							"_key": "k72"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We write in Spanish because it is our working language. Some posts will get an English version when the topic calls for it.",
+									"marks": [],
+									"_key": "k73"
+								}
+							],
+							"markDefs": [],
+							"_key": "k74"
+						},
+						{
+							"_type": "block",
+							"style": "blockquote",
+							"children": [
+								{
+									"_type": "span",
+									"text": "If you cannot explain how a system fails, you do not understand it yet.",
+									"marks": [],
+									"_key": "k75"
+								}
+							],
+							"markDefs": [],
+							"_key": "k76"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "If you want to get to know us, start with the team page. If you want to build with us, get in touch.",
+									"marks": [],
+									"_key": "k77"
+								}
+							],
+							"markDefs": [],
+							"_key": "k78"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-jhon",
+						"roleLabel": "Systems engineering"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"equipo"
+					],
+					"tag": [
+						"notas"
+					]
+				}
+			},
+			{
+				"id": "post-skills-es",
+				"slug": "habilidades-que-los-agentes-pueden-leer",
+				"locale": "es",
+				"status": "published",
+				"data": {
+					"title": "Habilidades que los agentes pueden leer",
+					"excerpt": "Un agente no mejora por tener más instrucciones, sino por tener mejores referencias. Así pensamos sonder-skills.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Cuando un agente de IA falla, la reacción habitual es añadir más texto al prompt. Casi nunca funciona. El problema casi siempre es que el agente no tiene una referencia clara de cómo se ve un buen trabajo en ese dominio.",
+									"marks": [],
+									"_key": "k79"
+								}
+							],
+							"markDefs": [],
+							"_key": "k80"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "sonder-skills",
+									"marks": [
+										"link81"
+									],
+									"_key": "k82"
+								},
+								{
+									"_type": "span",
+									"text": " nació de esa observación. Es una colección de habilidades en Markdown, públicas en GitHub, que un agente puede leer para planificar, revisar y entregar sin simular que todo salió bien.",
+									"marks": [],
+									"_key": "k83"
+								}
+							],
+							"markDefs": [
+								{
+									"_type": "link",
+									"href": "https://github.com/aliance-team/sonder-skills",
+									"_key": "link81"
+								}
+							],
+							"_key": "k84"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Lo que hace útil a una habilidad",
+									"marks": [],
+									"_key": "k85"
+								}
+							],
+							"markDefs": [],
+							"_key": "k86"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Una buena habilidad describe un flujo de trabajo verificable: qué revisar antes de empezar, qué evidencia mirar y cuándo detenerse. No es una lista de deseos; es un procedimiento que otra persona puede auditar.",
+									"marks": [],
+									"_key": "k87"
+								}
+							],
+							"markDefs": [],
+							"_key": "k88"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "También debe poder fallar de forma visible. Preferimos una habilidad que diga «no puedo verificarlo» a una que invente un resultado en verde.",
+									"marks": [],
+									"_key": "k89"
+								}
+							],
+							"markDefs": [],
+							"_key": "k90"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Seguiremos contando aquí cómo evolucionan estas herramientas y qué aprendemos al usarlas en proyectos reales.",
+									"marks": [],
+									"_key": "k91"
+								}
+							],
+							"markDefs": [],
+							"_key": "k92"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-carlos",
+						"roleLabel": "Arquitectura de software y agentes de IA"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"ingenieria"
+					],
+					"tag": [
+						"agentes-ia",
+						"sonder-skills"
+					]
+				}
+			},
+			{
+				"id": "post-skills-en",
+				"slug": "skills-agents-can-read",
+				"locale": "en",
+				"translationOf": "post-skills-es",
+				"status": "published",
+				"data": {
+					"title": "Skills agents can read",
+					"excerpt": "An agent does not get better by having more instructions, but by having better references. How we think about sonder-skills.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "When an AI agent fails, the usual reaction is to add more text to the prompt. It almost never works. The problem is usually that the agent has no clear reference for what good work looks like in that domain.",
+									"marks": [],
+									"_key": "k93"
+								}
+							],
+							"markDefs": [],
+							"_key": "k94"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "sonder-skills",
+									"marks": [
+										"link95"
+									],
+									"_key": "k96"
+								},
+								{
+									"_type": "span",
+									"text": " was born from that observation. It is a collection of Markdown skills, public on GitHub, that an agent can read to plan, review and ship without pretending everything went green.",
+									"marks": [],
+									"_key": "k97"
+								}
+							],
+							"markDefs": [
+								{
+									"_type": "link",
+									"href": "https://github.com/aliance-team/sonder-skills",
+									"_key": "link95"
+								}
+							],
+							"_key": "k98"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What makes a skill useful",
+									"marks": [],
+									"_key": "k99"
+								}
+							],
+							"markDefs": [],
+							"_key": "k100"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A good skill describes a verifiable workflow: what to check before starting, what evidence to look at and when to stop. It is not a wish list; it is a procedure another person can audit.",
+									"marks": [],
+									"_key": "k101"
+								}
+							],
+							"markDefs": [],
+							"_key": "k102"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "It must also be able to fail visibly. We prefer a skill that says “I cannot verify this” over one that invents a green result.",
+									"marks": [],
+									"_key": "k103"
+								}
+							],
+							"markDefs": [],
+							"_key": "k104"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "We will keep writing here about how these tools evolve and what we learn using them on real projects.",
+									"marks": [],
+									"_key": "k105"
+								}
+							],
+							"markDefs": [],
+							"_key": "k106"
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-carlos",
+						"roleLabel": "Software architecture & AI agents"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"ingenieria"
+					],
+					"tag": [
+						"agentes-ia",
+						"sonder-skills"
+					]
+				}
+			}
+		]
+	}
+}

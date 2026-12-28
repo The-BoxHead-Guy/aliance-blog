@@ -1,0 +1,12 @@
+---
+import TagView from "../../tag/[slug].astro";
+import { getTaxonomyTerms } from "emdash";
+
+const slug = Astro.params.slug;
+const terms = await getTaxonomyTerms("tag", { includeCounts: false, locale: "en" });
+if (!slug || !terms.some((term) => term.slug === slug)) {
+	return Astro.rewrite("/en/404");
+}
+---
+
+<TagView />
