@@ -1,6 +1,6 @@
 # Aliance Blog
 
-The team blog of **Aliance**, the team behind [Sonderbox](https://sonderbox.cloud). Built with [EmDash](https://emdashcms.com) (v1.8.0) on Astro 7, running on Node.js with local SQLite and local file storage.
+The team blog of **Aliance**, the team behind [Sonderbox](https://sonderbox.cloud). Built with [EmDash](https://emdashcms.com) (v1.8.0) on Astro 7 for **Cloudflare Workers** with D1 (database) and R2 (media).
 
 - **Primary language:** Spanish (`/`)
 - **Secondary language:** English (`/en/`)
@@ -16,6 +16,8 @@ pnpm dev
 - Site (Spanish): http://localhost:4321/
 - Site (English): http://localhost:4321/en/
 - Admin: http://localhost:4321/_emdash/admin/
+
+Local development runs the Cloudflare adapter with local D1/R2 simulations stored in `.cloudflare/state` (gitignored). Delete `.cloudflare/state` to start from a clean local database. The old `data.db` from the previous Node/SQLite setup is no longer read by the app and can be removed.
 
 The first visit to the admin opens the setup wizard. Enter the site title/tagline you want, keep “include sample content” checked to load the seeded pages, posts, bylines, menus and widgets, then register your own passkey.
 
@@ -54,6 +56,35 @@ The first visit to the admin opens the setup wizard. Enter the site title/taglin
 - Tokens are overridden in `src/styles/theme.css`: warm paper palette, oxide-orange accent, Newsreader headings + Inter text + JetBrains Mono labels. Light/dark mode both supported.
 - Fonts are loaded in `astro.config.mjs` (`Inter`, `Newsreader`, `JetBrains Mono`).
 
-## Deploying later (not done yet)
+## Deploying to Cloudflare
 
-The site is currently local-only: SQLite (`data.db`), local uploads and a dev-generated `EMDASH_ENCRYPTION_KEY` in `.env`. Before deploying, choose a host, provision the database/storage, set `site`, and move `.env` secrets into the host's secret store. Nothing has been deployed or connected to an external account.
+Project configuration: `cloudflare.config.ts` (Worker `aliance-blog`, D1 `aliance-blog`, R2 `aliance-blog-media`, `EMDASH_ROOMS` Durable Object, five-minute-safe every-minute Cron Trigger for scheduled posts), `src/worker.ts` (EmDash Worker entrypoint), and `astro.config.mjs` (Cloudflare adapter + D1/R2 bindings). `pnpm build` and local dev already work; **nothing has been deployed yet**.
+
+1. **Log in to Cloudflare** (interactive, uses your browser):
+
+   ```bash
+   pnpm exec cf auth login
+   ```
+
+2. **Deploy** (first deploy creates the D1 database and R2 bucket named in `cloudflare.config.ts`):
+
+   ```bash
+   pnpm deploy   # astro build && cf deploy --prebuilt
+   ```
+
+3. **Set the encryption key as a Worker secret** (use the value in `.env`; never commit it):
+
+   ```bash
+   pnpm exec cf workers secrets update EMDASH_ENCRYPTION_KEY
+   ```
+
+4. **Open the production URL** from the deploy output (`https://aliance-blog.<your-subdomain>.workers.dev`), complete the setup wizard and register the passkey there.
+
+Important Cloudflare/EmDash details:
+
+- **Passkeys are bound to the origin where setup runs.** If the blog will live on a custom domain (e.g. `blog.<domain>`), add the domain under `worker.domains` in `cloudflare.config.ts`, redeploy, and finish setup on that domain — or set `EMDASH_SITE_URL` before setup. A passkey created on `workers.dev` will not sign in on a later custom domain.
+- **Production has its own empty D1/R2**, separate from local `.cloudflare/state`. Seeded content is applied by the setup wizard; anything written only locally is not uploaded by a deploy.
+- **Comments/admin:** the passkey belongs to the first admin; add editors later from the admin. Configure comment moderation before opening comments publicly.
+- **After deploy, verify:** public `/` and `/en/`, sign in to `/_emdash/admin`, upload a media file, and check scheduled publishing (`pnpm exec cf observability tail --worker aliance-blog`).
+- **Schema changes after launch:** back up first; see EmDash's "Evolving a deployed site" guide. Site import/export requires the Workers Paid plan.
+- Workers **Free** plan is enough to start; sandboxed plugins and site import/export need Paid.
