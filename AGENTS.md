@@ -124,3 +124,11 @@ CSS variables worth knowing (see `tokens.css` for the full list):
 - **RSS:** `src/utils/rss.ts` builds feeds; `/rss.xml` (es) and `/en/rss.xml` (en) call it.
 - **Comments:** the post template renders EmDash comments and the form; their UI strings come from EmDash and are English.
 - **Design tokens:** Aliance palette and type are in `src/styles/theme.css` (Newsreader headings, Inter body, oxide accent).
+
+## Cloudflare deployment (this project)
+
+- Runtime is **Cloudflare Workers** (`@astrojs/cloudflare` 15, `@emdash-cms/cloudflare` 1.8.0, `cf` CLI). Config lives in `cloudflare.config.ts` (Worker `aliance-blog`, D1 `aliance-blog`, R2 `aliance-blog-media`, `EMDASH_ROOMS` Durable Object, Cron Trigger every minute) and `src/worker.ts` (re-exports from `@emdash-cms/cloudflare/worker`). Do not remove `src/worker.ts` or the Cron Trigger: scheduled publishing depends on both (`pnpm emdash doctor` checks scheduler wiring).
+- `astro.config.mjs` uses `cloudflare()` + `d1({ binding: "DB", session: "auto", coalesce: true })` + `r2({ binding: "MEDIA" })`. The old `@astrojs/node`/SQLite setup is gone; `data.db` is no longer used.
+- Local dev (`pnpm dev`) simulates D1/R2 in `.cloudflare/state` (gitignored). Delete `.cloudflare/state` for a clean local setup wizard.
+- Deploy: `pnpm exec cf auth login`, then `pnpm deploy`. Set secrets with `pnpm exec cf workers secrets update EMDASH_ENCRYPTION_KEY`; never put secrets in `cloudflare.config.ts` or `astro.config.mjs`. `EMDASH_SITE_URL` / `worker.domains` matter before setup because passkeys bind to the setup origin.
+- Production D1/R2 are separate from local state; content is not deployed with code.
